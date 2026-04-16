@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Search Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Search Simulator</h1>
+            <p>See how your content appears in Google AI Overviews vs traditional search.</p>
+        </header>
+
+        <main>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search like your clients do... (e.g., Best UK mortgage broker)" />
+                <button id="searchBtn">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+            </div>
+
+            <div class="results-container" id="resultsContainer">
+                <!-- AI Overview Element -->
+                <div class="ai-overview hidden" id="aiOverview">
+                    <div class="ai-header">
+                        <svg class="sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a855f7" stroke="none"/></svg>
+                        <h2>AI Overview</h2>
+                    </div>
+                    <div class="ai-content">
+                        <div class="skeleton-loader hidden" id="loader">
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line short"></div>
+                        </div>
+                        <div class="ai-text" id="aiText"></div>
+                        
+                        <div class="ai-sources hidden" id="aiSources">
+                            <h3>Referenced Sources:</h3>
+                            <div class="source-chips">
+                                <a href="#" class="chip">YourWebsite.co.uk</a>
+                                <a href="#" class="chip">FCA.org.uk</a>
+                                <a href="#" class="chip">BBC News</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traditional Results -->
+                <div class="traditional-results hidden" id="traditionalResults">
+                    <div class="result-item">
+                        <div class="result-url">https://www.yourwebsite.co.uk &rsaquo; services</div>
+                        <a href="#" class="result-title">Top Rated UK Mortgage Broker | First Time Buyers</a>
+                        <p class="result-desc">Expert advice on your mortgage options. We are FCA regulated and have helped thousands of UK residents get onto the property ladder.</p>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-url">https://www.competitor.co.uk</div>
+                        <a href="#" class="result-title">Compare Mortgages UK - Fast & Easy</a>
+                        <p class="result-desc">Compare the latest mortgage rates from over 90 lenders. Free, impartial advice from our experts.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
